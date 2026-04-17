@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>UX Bridge | Gerador de QR Code Gratuito que Nunca Expira</title>
+    <meta name="description" content="Crie QR Codes profissionais e links para WhatsApp de forma 100% gratuita. Sem assinaturas, sem validade e com design customizável. Feito por William Neves.">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UX Bridge | Gerador de QR Code Profissional Gratuito">
+    <meta property="og:description" content="Ferramenta gratuita para gerar QR Codes que nunca expiram. Personalize cores, estilos e exporte em alta resolução.">
+    <meta property="og:image" content="https://seusite.com.br/imagem-de-capa.png"> <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="bg-glow purple-glow" aria-hidden="true"></div>
+    <div class="bg-glow blue-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="logo">UX Bridge</div>
+        
+        <div class="theme-switch-wrapper">
+            <select id="themeSelector" class="theme-select" aria-label="Selecionar Tema Visual" onchange="updateThemeMode()">
+                <option value="auto">🌐 Automático</option>
+                <option value="light">☀️ Claro</option>
+                <option value="dark">🌙 Escuro</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        
+        <section class="hero-section">
+            <h1 class="hero-title">QR Codes Profissionais<br>que <span class="highlight">Nunca Expiram</span></h1>
+            <p class="hero-subtitle">Uma ferramenta 100% gratuita, sem limites de uso e sem assinaturas surpresas. Crie, personalize e exporte em alta resolução.</p>
+        </section>
+
+        <main class="workspace">
+            
+            <section class="panel-left saas-card" aria-label="Painel de Configuração">
+                <div class="panel-content">
+                    <div class="tabs" role="tablist">
+                        <button class="tab-btn active" id="tab-wa" role="tab" aria-controls="panel-wa" aria-selected="true" onclick="switchTab('whatsapp')">WhatsApp</button>
+                        <button class="tab-btn" id="tab-li" role="tab" aria-controls="panel-li" aria-selected="false" onclick="switchTab('link')">Link / Site</button>
+                    </div>
+
+                    <div id="panel-wa" class="tab-content active" role="tabpanel" aria-labelledby="tab-wa">
+                        <div class="input-group">
+                            <label for="phone">Número do WhatsApp (com DDD)</label>
+                            <input type="text" id="phone" placeholder="Ex: 14998887766" onkeyup="updatePreview()">
+                        </div>
+                        <div class="input-group">
+                            <label for="message">Mensagem automática</label>
+                            <textarea id="message" placeholder="Olá! Gostaria de mais informações." onkeyup="updatePreview()"></textarea>
+                        </div>
+                        <div class="mode-toggle">
+                            <label>O que deseja gerar?</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="wa-mode" value="qr" checked onchange="toggleWaMode()"> 
+                                    <span class="custom-radio"></span> QR Code + Link
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="wa-mode" value="link" onchange="toggleWaMode()"> 
+                                    <span class="custom-radio"></span> Apenas Link
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panel-li" class="tab-content" role="tabpanel" aria-labelledby="tab-li">
+                        <div class="input-group">
+                            <label for="anyUrl">URL de Destino</label>
+                            <input type="text" id="anyUrl" placeholder="https://seusite.com" onkeyup="updatePreview()">
+                        </div>
+                    </div>
+
+                    <hr class="divider" id="custom-divider">
+
+                    <div class="customization-panel" id="custom-panel">
+                        <h3 class="section-title">Personalizar Design</h3>
+                        <div class="custom-grid">
+                            <div class="input-group">
+                                <label for="qrColor">Cor do QR Code</label>
+                                <input type="color" id="qrColor" value="#0B0F19" onchange="updatePreview()">
+                            </div>
+                            <div class="input-group">
+                                <label for="qrShape">Estilo dos Pontos</label>
+                                <select id="qrShape" onchange="updatePreview()">
+                                    <option value="square">Quadrado Clássico</option>
+                                    <option value="rounded">Arredondado</option>
+                                    <option value="dots">Bolinhas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-right saas-card" aria-label="Visualização do QR Code">
+                <div class="preview-header">
+                    <h2>Visualização ao Vivo</h2>
+                </div>
+                <div class="preview-content">
+                    <div class="link-result-box">
+                        <input type="text" id="generatedLink" aria-label="Link Gerado" readonly placeholder="Preencha os dados ao lado...">
+                        <button class="btn-copy" onclick="copyLink()">Copiar</button>
+                    </div>
+
+                    <div id="qr-preview-container" class="qr-preview-area">
+                        <div id="qr-canvas"></div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="downloadQR('png')">Baixar PNG</button>
+                            <button class="btn-outline" onclick="downloadQR('svg')">Baixar SVG</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <article class="about-section">
+            <h3>Por que o UX Bridge é gratuito?</h3>
+            <p>A maioria dos geradores na internet cobra assinaturas abusivas ou faz seus códigos pararem de funcionar após alguns dias. Como Product Designer, criei esta ferramenta para devolver o controle aos colegas de profissão e empreendedores: <strong>sem rastreamento oculto, sem validade e com design premium.</strong> Use à vontade.</p>
+        </article>
+
+    </div>
+
+    <footer class="site-footer dark-footer">
+        <div class="footer-container">
+            <a href="https://www.linkedin.com/in/williamsneves" target="_blank" rel="noopener noreferrer" class="designer-signature">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" class="linkedin-icon-main" aria-hidden="true">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <div class="designer-text">
+                    <span class="designer-name">William Neves</span>
+                    <span class="designer-title">Product Designer</span>
+                </div>
+            </a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
