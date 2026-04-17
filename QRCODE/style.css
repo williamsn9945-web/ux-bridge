@@ -1,0 +1,326 @@
+:root {
+    /* Tema Escuro (Padrão) */
+    --bg-color: #0B0F19;
+    --card-bg: rgba(20, 25, 40, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #FFFFFF;
+    --text-muted: #94A3B8;
+    --input-bg: rgba(15, 20, 30, 0.8);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --primary: #6366F1;
+    --primary-hover: #4F46E5;
+    --primary-gradient: linear-gradient(135deg, #4F46E5 0%, #9333EA 100%);
+    --btn-copy-bg: rgba(255, 255, 255, 0.05);
+    --particle-color: 255, 255, 255;
+    --qr-bg: #FFFFFF;
+    
+    /* Variável para o radio button em dark mode */
+    --radio-border: rgba(255, 255, 255, 0.3);
+}
+
+body.light-mode {
+    /* Tema Claro */
+    --bg-color: #F4F7FB;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(0, 0, 0, 0.08);
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --input-bg: #FFFFFF;
+    --input-border: rgba(0, 0, 0, 0.15);
+    --btn-copy-bg: rgba(0, 0, 0, 0.05);
+    --particle-color: 0, 0, 0;
+    --qr-bg: #FFFFFF;
+    --radio-border: rgba(0, 0, 0, 0.2);
+}
+
+/* Base e Alinhamento Global */
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#particleCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
+.bg-glow { position: fixed; width: 500px; height: 500px; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: 0.15; pointer-events: none; }
+.purple-glow { background: #9333EA; top: -150px; right: -100px; }
+.blue-glow { background: #4F46E5; bottom: 10%; left: -150px; }
+
+/* Cabeçalho e Novo Seletor de Tema */
+.topbar { 
+    padding: 16px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--card-border);
+    background-color: rgba(var(--bg-color), 0.5);
+    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+
+.theme-select {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.theme-select:hover { border-color: var(--primary); }
+.theme-select:focus { outline: none; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
+
+/* Wrapper Centralizador */
+.main-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho de Texto (Hero) */
+.hero-section {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px auto;
+    animation: fadeIn 0.8s ease;
+}
+.hero-title { font-size: 2.5rem; font-weight: 700; margin: 0 0 16px 0; letter-spacing: -1px; line-height: 1.2; }
+.highlight { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle { font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+/* Workspace */
+.workspace {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; 
+    gap: 32px;
+    width: 100%;
+    max-width: 1050px;
+    align-items: stretch; 
+}
+
+/* Cartões base */
+.saas-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Coluna Direita (Visualização) */
+.panel-right { justify-content: space-between; }
+.preview-header { margin-bottom: 24px; text-align: center; }
+.preview-header h2 { margin: 0; font-size: 1.1rem; font-weight: 600;}
+.preview-content { display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+
+/* Abas (Tabs) */
+.tabs { display: flex; background: var(--input-bg); border-radius: 12px; padding: 6px; margin-bottom: 24px; border: 1px solid var(--input-border); }
+.tab-btn { flex: 1; background: transparent; border: none; color: var(--text-muted); padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2); }
+.tab-content { display: none; animation: fadeIn 0.3s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Formulários */
+.input-group { margin-bottom: 20px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+input[type="text"], textarea, select:not(.theme-select) {
+    width: 100%; padding: 14px 16px; background: var(--input-bg); border: 1px solid var(--input-border);
+    border-radius: 12px; color: var(--text-main); font-family: inherit; transition: 0.3s; box-sizing: border-box; font-size: 0.95rem;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+textarea { min-height: 80px; resize: vertical; }
+
+.divider { border: 0; height: 1px; background: var(--card-border); margin: 30px 0; }
+.section-title { font-size: 1rem; margin: 0 0 20px 0; font-weight: 600;}
+
+/* Painel de Customização */
+.custom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+input[type="color"] { -webkit-appearance: none; appearance: none; width: 100%; height: 50px; background-color: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; cursor: pointer; padding: 6px; box-sizing: border-box; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+input[type="color"]::-moz-color-swatch { border: none; border-radius: 8px; }
+
+/* FIX DO RADIO BUTTON NO MODO DARK */
+.mode-toggle { margin-top: 10px; }
+.radio-group { display: flex; gap: 24px; }
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    font-weight: 500;
+    position: relative;
+}
+
+/* Esconde o radio nativo feio */
+.radio-label input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    width: 0; height: 0;
+}
+
+/* Cria o visual customizado do radio */
+.custom-radio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--radio-border); /* Borda sutil definida nas variáveis */
+    border-radius: 50%;
+    background-color: var(--input-bg); /* Fundo respeitando o input-bg */
+    display: inline-block;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Visual quando selecionado */
+.radio-label input[type="radio"]:checked + .custom-radio {
+    border-color: var(--primary);
+}
+
+/* O ponto interno do radio */
+.custom-radio::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    transition: 0.3s ease;
+}
+
+/* Mostra o ponto interno quando selecionado */
+.radio-label input[type="radio"]:checked + .custom-radio::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Área do Link Gerado */
+.link-result-box { display: flex; gap: 10px; margin-bottom: 30px; }
+.btn-copy { background: var(--btn-copy-bg); color: var(--text-main); border: 1px solid var(--card-border); border-radius: 12px; padding: 0 20px; font-weight: 600; cursor: pointer; transition: 0.2s;}
+.btn-copy:hover { background: rgba(255,255,255,0.1); }
+
+/* Área do QR Code */
+.qr-preview-area { display: flex; flex-direction: column; align-items: center; flex-grow: 1; justify-content: center;}
+#qr-canvas { background: var(--qr-bg); padding: 20px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-bottom: 24px; display: flex; justify-content: center; align-items: center; min-height: 250px; min-width: 250px;}
+
+/* Botões de Ação */
+.action-buttons { display: flex; gap: 12px; width: 100%; }
+.btn-primary, .btn-outline { flex: 1; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; text-align: center; font-size: 0.95rem;}
+.btn-primary { background: var(--primary); color: white; border: none; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);}
+.btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--card-border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+
+/* Seção Sobre (Manifesto com tipografia fina) */
+.about-section { max-width: 1050px; width: 100%; margin: 80px auto 0 auto; text-align: left; padding: 0 10px; box-sizing: border-box; }
+.about-section h3 { font-size: 1.1rem; font-weight: 600; margin-top: 0; margin-bottom: 12px; color: var(--text-main); text-transform: uppercase; letter-spacing: 1.5px; }
+.about-section p { font-size: 1rem; font-weight: 300; color: var(--text-muted); line-height: 1.8; margin: 0; }
+.about-section strong { color: var(--text-main); font-weight: 500; }
+
+/* =========================================
+   NOVO RODAPÉ PROFISSIONAL E ALINHADO
+========================================= */
+.dark-footer {
+    width: 100%;
+    background-color: #05070A; /* Fundo fixo escurão para ancorar o layout */
+    color: #94A3B8;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    position: relative; z-index: 10;
+}
+
+.footer-container {
+    max-width: 1050px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.designer-signature {
+    display: flex;
+    align-items: center; /* Alinhamento vertical centralizado */
+    gap: 14px; /* Espaço entre logo e textos */
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.designer-signature:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Logo do LinkedIn alinhado à esquerda das duas linhas */
+.linkedin-icon-main {
+    flex-shrink: 0;
+    color: #94A3B8;
+    transition: 0.3s;
+}
+
+.designer-signature:hover .linkedin-icon-main {
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+/* Container para empilhar Nome e Título */
+.designer-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.designer-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.designer-title {
+    font-size: 0.85rem;
+    font-weight: 300; /* Tipografia fina e séria */
+    color: var(--text-muted);
+    line-height: 1.2;
+}
+
+.designer-signature:hover .designer-name,
+.designer-signature:hover .designer-title {
+    color: #FFFFFF;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; gap: 24px; }
+    .main-wrapper { padding: 20px 20px 60px 20px; }
+    .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .about-section { text-align: center; margin-top: 60px; }
+    .topbar { padding: 16px 20px; }
+}
